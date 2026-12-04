@@ -1,15 +1,14 @@
 import java.awt.BorderLayout;
+import javax.swing.BorderFactory;
 import java.awt.Color;
-import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-import javax.swing.JTextField;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 public class Menu {
@@ -19,6 +18,10 @@ public class Menu {
   JFrame frame = new JFrame("Main Menu");
   frame.setSize(600, 400);
   frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+  JPanel mainPanel = new JPanel(new BorderLayout());
+  mainPanel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
+  frame.setContentPane(mainPanel);
 
   // the text box, wrapped in a scroll pane
   JTextArea textArea = new JTextArea(5, 30);
@@ -40,7 +43,9 @@ public class Menu {
   
   JMenuItem dateTimeItem = new JMenuItem("Show Date and Time");
   JMenuItem userInputItem = new JMenuItem("Save text to file");
-  JMenuItem colorSelectItem = new JMenuItem("Change Background color" +  initialGreen);
+  JMenuItem colorSelectItem = new JMenuItem("Change Background color" +  colorSelector.toHex(initialGreen));
+  colorSelectItem.setOpaque(true);
+  colorSelectItem.setBackground(initialGreen);
   JMenuItem exitItem = new JMenuItem("Exit");
   
   //what each menu item does
