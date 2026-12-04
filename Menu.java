@@ -9,6 +9,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 public class Menu {
@@ -30,24 +31,36 @@ public class Menu {
   //create datetime object
   CurrentDateTime dateTime = new CurrentDateTime();
 
+  UserInputWriter writer = new UserInputWriter();
+
 
   // the menu bar, one menu, and its items
   JMenuBar menuBar = new JMenuBar();
   JMenu menu = new JMenu("Main Menu");
   
   JMenuItem dateTimeItem = new JMenuItem("Show Date and Time");
-  JMenuItem userInputItem = new JMenuItem("Log your thoughts");
+  JMenuItem userInputItem = new JMenuItem("Save text to file");
   JMenuItem colorSelectItem = new JMenuItem("Change Background color" +  initialGreen);
   JMenuItem exitItem = new JMenuItem("Exit");
   
   //what each menu item does
   dateTimeItem.addActionListener(e -> textArea.setText(dateTime.dateTimeOutput()));
 
+  userInputItem.addActionListener(e -> {
+    String message = writer.saveToFile(textArea.getText());
+  JOptionPane.showMessageDialog(frame, message);
+  });
+
+  colorSelectItem.addActionListener(e -> frame.getContentPane().setBackground(initialGreen));
+
+  exitItem.addActionListener(e -> System.exit(0));
+
   menu.add(dateTimeItem);
+  menu.add(userInputItem);
+  menu.add(colorSelectItem);
+  menu.add(exitItem);
   menuBar.add(menu);
   frame.setJMenuBar(menuBar);
-  // JLabel userInput = new JLabel("Text");
-  // JTextField userInputField = new JTextField(500);
 
   frame.setVisible(true);
     });

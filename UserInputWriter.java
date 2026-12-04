@@ -11,6 +11,6 @@ public class UserInputWriter {
     } catch (IOException e){
       return "Unable to write input: " + e.getMessage();
     }
-    return "Input written to file";
+    return "Input written to file log.txt";
   }
 }
