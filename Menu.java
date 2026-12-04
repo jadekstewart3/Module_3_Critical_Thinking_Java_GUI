@@ -43,9 +43,11 @@ public class Menu {
   //what each menu item does
   dateTimeItem.addActionListener(e -> textArea.setText(dateTime.dateTimeOutput()));
 
-
-  JLabel userInput = new JLabel("Text");
-  JTextField userInputField = new JTextField(500);
+  menu.add(dateTimeItem);
+  menuBar.add(menu);
+  frame.setJMenuBar(menuBar);
+  // JLabel userInput = new JLabel("Text");
+  // JTextField userInputField = new JTextField(500);
 
   frame.setVisible(true);
     });
