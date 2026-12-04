@@ -2,15 +2,24 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 
+/** Writes user-entered text to a local log file. */
 public class UserInputWriter {
 
-  public String saveToFile(String userInput){
+  /** Appends text to log.txt and returns a success or error message. */
+  public String saveToFile(String userInput) {
+    // All entries are stored in this file in the program's working directory.
     String filePath = "log.txt";
-    try(PrintWriter writer = new PrintWriter(new FileWriter(filePath, true))){
+
+    // Append mode preserves existing log entries instead of replacing the file.
+    try (PrintWriter writer =
+             new PrintWriter(new FileWriter(filePath, true))) {
       writer.println(userInput);
-    } catch (IOException e){
+    } catch (IOException e) {
+      // Include the I/O error details so the caller knows why writing failed.
       return "Unable to write input: " + e.getMessage();
     }
+
+    // Returning text lets the Swing interface show a success notification.
     return "Input written to file log.txt";
   }
 }
